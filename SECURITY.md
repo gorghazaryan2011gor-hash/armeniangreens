@@ -87,15 +87,20 @@ wrangler deploy
 ## Проверка после деплоя
 
 0. Откройте в браузере
-   `https://armeniangreens.gorghazaryan2011gor.workers.dev`.
+   `https://armeniangreens.gorghazaryan2011gor.workers.dev/api`.
    Новая версия отвечает JSON `{"ok":true,"service":"armeniangreens-api"}`.
    Если вместо этого открывается HTML-сайт — старый Worker ещё не заменён.
+
+   Почему `/api`: в этом Worker включены статические ассеты (файлы сайта),
+   поэтому корень `/` отдаёт `index.html`, а не код Worker. Любой путь, которого
+   нет среди файлов (например `/api`), попадает в код Worker. Сайт уже
+   настроен на адрес `...workers.dev/api`.
 1. Откройте сайт, добавьте 12 любых товаров.
 2. Оформите тестовый заказ.
 3. Убедитесь, что сообщение пришло в Telegram.
 4. Попробуйте в DevTools выполнить:
    ```js
-   fetch('https://armeniangreens.gorghazaryan2011gor.workers.dev', {
+   fetch('https://armeniangreens.gorghazaryan2011gor.workers.dev/api', {
      method: 'POST',
      headers: { 'Content-Type': 'application/json' },
      body: JSON.stringify({ type: 'order', order: { items: [{ id: 'shashlik_140', qty: -1 }] } })

@@ -6,7 +6,10 @@
     // (connect-src) в index.html.
     // ========================================================
     const CONFIG = Object.freeze({
-      workerUrl: 'https://armeniangreens.gorghazaryan2011gor.workers.dev',
+      // Важно: именно /api, а не корень. В Worker включены статические
+      // ассеты, поэтому "/" отдаёт сайт, а к коду Worker попадает любой
+      // путь, которого нет среди файлов (например /api).
+      workerUrl: 'https://armeniangreens.gorghazaryan2011gor.workers.dev/api',
       minOrderUnits: 12,
       maxItemQty: 99,
       maxTotalUnits: 500,
