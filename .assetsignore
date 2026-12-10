@@ -1,0 +1,8 @@
+# Файлы, которые не нужно публиковать как статику.
+.git
+.gitignore
+.github
+wrangler.toml
+wrangler.jsonc
+cloudflare-worker
+SECURITY.md

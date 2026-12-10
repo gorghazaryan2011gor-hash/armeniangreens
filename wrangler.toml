@@ -1,0 +1,18 @@
+# Конфиг для Cloudflare Workers Builds (деплой из GitHub).
+# Благодаря этому файлу каждый git push выкладывает и сайт, и API Worker.
+name = "armeniangreens"
+main = "cloudflare-worker/worker.js"
+compatibility_date = "2026-01-01"
+
+# Ассеты (сайт) раздаются как статика, а всё, чего нет среди файлов
+# (например /api), попадает в код Worker.
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "none"
+
+[vars]
+ALLOWED_ORIGINS = "https://armeniangreens.com,https://www.armeniangreens.com"
+
+# Секреты TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID задаются в панели Cloudflare:
+# Settings -> Variables and Secrets. В репозиторий их не кладём.
