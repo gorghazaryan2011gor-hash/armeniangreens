@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="yandex-verification" content="348439ca70194a25" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://armeniangreens.gorghazaryan2011gor.workers.dev https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
   
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -28,15 +30,28 @@
       --primary-light: #74c69d;
       --primary-dark: #2d6a4f;
       --text-main: #f3f4f6;
-      --text-muted: #9ca3af;
-      --text-subtle: #6b7280;
+      --text-muted: #a8b3c2;
+      --text-subtle: #8b98a8;
       --border-color: #213229;
       --radius: 12px;
       --font-mono: 'JetBrains Mono', monospace;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-glow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    ::selection {
+      background: rgba(82, 183, 136, 0.35);
+      color: #fff;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
     }
 
     * {
@@ -48,6 +63,10 @@
 
     body {
       background-color: var(--bg-main);
+      background-image:
+        radial-gradient(60rem 32rem at 50% -12rem, rgba(82, 183, 136, 0.10), transparent 70%),
+        radial-gradient(40rem 28rem at 100% 40%, rgba(45, 106, 79, 0.08), transparent 70%);
+      background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.5;
       overflow-x: hidden;
@@ -57,6 +76,18 @@
       max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
+    }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     header {
@@ -152,17 +183,33 @@
 
     .hero {
       text-align: center;
-      padding: 55px 0 35px;
+      padding: 60px 0 38px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -60px 8% auto;
+      height: 260px;
+      background:
+        radial-gradient(closest-side, rgba(82, 183, 136, 0.16), transparent 75%),
+        radial-gradient(closest-side at 30% 60%, rgba(116, 198, 157, 0.10), transparent 75%);
+      filter: blur(10px);
+      animation: heroGlow 9s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
     .hero h1,
     .hero p {
       opacity: 0;
-      animation: fadeUp 0.25s ease forwards;
+      animation: fadeUp 0.65s var(--ease-out) forwards;
     }
 
-    .hero h1  { animation-delay: 0.04s; }
-    .hero p   { animation-delay: 0.08s; }
+    .hero h1  { animation-delay: 0.06s; }
+    .hero p   { animation-delay: 0.16s; }
 
     .hero h1 {
       font-size: 2.6rem;
@@ -173,7 +220,22 @@
     }
 
     .hero h1 span {
-      color: var(--primary);
+      background: linear-gradient(100deg, var(--primary) 0%, #a7f3c7 35%, var(--primary-light) 55%, var(--primary) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 7s linear infinite;
+    }
+
+    @keyframes heroGlow {
+      from { opacity: 0.65; transform: translateY(-4px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(6px) scale(1.04); }
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
     }
 
     .hero p {
@@ -197,12 +259,18 @@
       border-radius: var(--radius);
       padding: 18px;
       text-align: center;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition:
+        transform 0.35s var(--ease-out),
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
     }
 
     .feature-box:hover {
-      transform: translateY(-3px);
-      border-color: rgba(82, 183, 136, 0.4);
+      transform: translateY(-5px);
+      border-color: rgba(82, 183, 136, 0.45);
+      background: var(--bg-card-hover);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
     }
 
     .feature-box .icon {
@@ -215,9 +283,15 @@
       background: rgba(82, 183, 136, 0.1);
       border-radius: 10px;
       color: var(--primary);
+      transition: transform 0.35s var(--ease-out), background 0.35s ease;
     }
 
-    .feature-box h4 {
+    .feature-box:hover .icon {
+      transform: translateY(-2px) rotate(-4deg) scale(1.06);
+      background: rgba(82, 183, 136, 0.18);
+    }
+
+    .feature-box h3 {
       font-size: 0.95rem;
       color: #fff;
       margin-bottom: 5px;
@@ -300,7 +374,7 @@
       border-radius: 20px;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out), box-shadow 0.25s;
       font-weight: 500;
     }
 
@@ -310,6 +384,15 @@
       color: #0b110e;
       font-weight: 700;
       border-color: var(--primary);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(82, 183, 136, 0.22);
+    }
+
+    .filter-btn:active {
+      transform: translateY(0) scale(0.96);
     }
 
     .catalog-status-bar {
@@ -338,16 +421,24 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s cubic-bezier(.2,.8,.2,1), border-color 0.15s ease, box-shadow 0.15s ease;
+      transition:
+        transform 0.35s var(--ease-out),
+        border-color 0.25s ease,
+        box-shadow 0.35s ease,
+        background 0.25s ease;
       position: relative;
       cursor: pointer;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      transform: translateY(-6px);
+      border-color: rgba(82, 183, 136, 0.75);
+      box-shadow: var(--shadow-glow);
       background: var(--bg-card-hover);
+    }
+
+    .card:active {
+      transform: translateY(-2px) scale(0.995);
     }
 
     .card-thumb {
@@ -362,16 +453,30 @@
       position: relative;
     }
 
+    .card-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.13) 50%, transparent 68%);
+      transform: translateX(-130%);
+      transition: transform 0.7s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .card:hover .card-thumb::after {
+      transform: translateX(130%);
+    }
+
     .card-thumb img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
-      transition: transform 0.18s ease;
+      transition: transform 0.5s var(--ease-out);
     }
 
     .card:hover .card-thumb img {
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
 
     .thumb-fallback {
@@ -443,12 +548,18 @@
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
-      transition: background 0.15s, transform 0.12s;
+      transition: background 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
       white-space: nowrap;
     }
 
     .btn-buy:hover {
       background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(82, 183, 136, 0.28);
+    }
+
+    .btn-buy:active {
+      transform: translateY(0) scale(0.96);
     }
 
     .card-stepper {
@@ -532,6 +643,7 @@
 
     .order-modal.active {
       display: flex;
+      animation: backdropIn 0.25s ease;
     }
 
     .order-modal-content {
@@ -544,7 +656,10 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
       max-height: 90vh;
       overflow-y: auto;
-      animation: modalSlide 0.15s ease-out;
+    }
+
+    .order-modal.active .order-modal-content {
+      animation: modalPop 0.38s var(--ease-out);
     }
 
     .product-modal-content {
@@ -721,6 +836,16 @@
       }
     }
 
+    @keyframes backdropIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     @keyframes modalSlide {
       from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to   { opacity: 1; transform: scale(1) translateY(0); }
@@ -861,13 +986,20 @@
 
     .cart-progress-bar-fill {
       height: 100%;
-      background: #ef4444;
+      background: linear-gradient(90deg, #ef4444, #f87171, #ef4444);
+      background-size: 220% 100%;
       width: 0%;
-      transition: width 0.3s ease, background 0.3s ease;
+      transition: width 0.55s var(--ease-out), background 0.3s ease;
+      animation: progressFlow 2.4s linear infinite;
     }
 
     .cart-progress-card.completed .cart-progress-bar-fill {
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary-light), var(--primary-dark));
+      background-size: 220% 100%;
+    }
+
+    @keyframes progressFlow {
+      to { background-position: 220% center; }
     }
 
     .order-input-group {
@@ -934,7 +1066,7 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
     }
 
     .order-submit-btn:disabled {
@@ -945,6 +1077,12 @@
 
     .order-submit-btn:not(:disabled):hover {
       background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(82, 183, 136, 0.25);
+    }
+
+    .order-submit-btn:not(:disabled):active {
+      transform: translateY(0) scale(0.985);
     }
 
     .order-status-text {
@@ -971,23 +1109,36 @@
       z-index: 999;
       border: 2px solid rgba(255, 255, 255, 0.1);
       font-size: 1.5rem;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+      animation: floatY 4.5s ease-in-out infinite;
     }
 
     .cart-floating-btn:hover {
       transform: scale(1.08);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 30px rgba(82, 183, 136, 0.3);
+      animation-play-state: paused;
+    }
+
+    @keyframes floatY {
+      0%, 100% { translate: 0 0; }
+      50%      { translate: 0 -5px; }
     }
 
     /* Анимации при скролле */
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(26px) scale(0.985);
+      transition:
+        opacity 0.6s var(--ease-out),
+        transform 0.6s var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
     }
+
     .reveal.in {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+      will-change: auto;
     }
 
     @keyframes bump {
@@ -1031,12 +1182,16 @@
       cursor: pointer;
       z-index: 1000;
       font-size: 1.5rem;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+      animation: floatY 4.5s ease-in-out infinite;
+      animation-delay: -2.2s;
     }
 
     .chat-bubble-btn:hover {
       transform: scale(1.06);
       border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      animation-play-state: paused;
     }
 
     .chat-window {
@@ -1133,11 +1288,35 @@
     }
 
     @media (max-width: 640px) {
+      body { background-attachment: scroll; }
+      .hero { padding: 40px 0 28px; }
       .hero h1 { font-size: 1.9rem; }
       .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 85px; }
       .cart-floating-btn { bottom: 84px; right: 16px; width: 54px; height: 54px; }
       .chat-bubble-btn { bottom: 20px; right: 16px; width: 54px; height: 54px; }
       .toast-notification { left: 16px; right: 16px; bottom: 150px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .hero h1,
+      .hero p,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .cart-floating-btn,
+      .chat-bubble-btn {
+        translate: none !important;
+      }
     }
   </style>
 </head>
@@ -1171,13 +1350,14 @@
 
     <!-- Преимущества -->
     <section class="features-row">
+      <h2 class="visually-hidden">Наши преимущества</h2>
       <div class="feature-box">
         <div class="icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
           </svg>
         </div>
-        <h4>100% Предоплата</h4>
+        <h3>100% Предоплата</h3>
         <p>Работаем по полной оплате перед сборкой и отправкой заказа</p>
       </div>
 
@@ -1187,7 +1367,7 @@
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
         </div>
-        <h4>Контактные данные</h4>
+        <h3>Контактные данные</h3>
         <p>
           +7 977 675 25 05<br>
           +7 961 023 48 88<br>
@@ -1201,7 +1381,7 @@
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
-        <h4>Нам можно доверять</h4>
+        <h3>Нам можно доверять</h3>
         <p>Уже 6+ лет на рынке проверенных специй</p>
       </div>
 
@@ -1211,7 +1391,7 @@
             <path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
           </svg>
         </div>
-        <h4>Заказ от 12 штук</h4>
+        <h3>Заказ от 12 штук</h3>
         <p>Минимальная партия для оформления доставки — от 12 единиц (любой микс)</p>
       </div>
 
@@ -1221,7 +1401,7 @@
             <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
           </svg>
         </div>
-        <h4>Горный сбор</h4>
+        <h3>Горный сбор</h3>
         <p>Экологически чистые высокогорные районы Армении</p>
       </div>
 
@@ -1231,7 +1411,7 @@
             <circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
-        <h4>100% Чистота</h4>
+        <h3>100% Чистота</h3>
         <p>Без муки, красителей и посторонних примесей</p>
       </div>
 
@@ -1241,7 +1421,7 @@
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </div>
-        <h4>Быстрый заказ</h4>
+        <h3>Быстрый заказ</h3>
         <p>Отправка напрямую с нашего склада через СДЭК и ТК</p>
       </div>
     </section>
@@ -1279,12 +1459,13 @@
     </section>
 
     <!-- Каталог товаров -->
-    <section class="catalog-grid" id="catalogGrid">
+    <section class="catalog-grid" id="catalogGrid" aria-label="Каталог товаров">
+      <h2 class="visually-hidden">Каталог пряностей и трав</h2>
 
       <!-- 1 -->
       <article class="card" data-category="mixes" data-id="shashlik_140">
         <div class="card-thumb">
-          <img src="shashlik.png" alt="Приправа для шашлыка" onerror="handleImageFallback(this)">
+          <img src="shashlik.png" alt="Приправа для шашлыка" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Приправа для шашлыка (140 г)</h3>
@@ -1293,9 +1474,9 @@
             <div class="card-price">635 <span>₽</span></div>
             <button class="btn-buy" data-name="Приправа для шашлыка (140 г)" data-price="635">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Приправа для шашлыка (140 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Приправа для шашлыка (140 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1304,7 +1485,7 @@
       <!-- 2 -->
       <article class="card" data-category="spices" data-id="luk_100">
         <div class="card-thumb">
-          <img src="luk.png" alt="Лук жареный хрустящий" onerror="handleImageFallback(this)">
+          <img src="luk.png" alt="Лук жареный хрустящий" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Лук жареный хрустящий (100 г)</h3>
@@ -1313,9 +1494,9 @@
             <div class="card-price">813 <span>₽</span></div>
             <button class="btn-buy" data-name="Лук жареный хрустящий (100 г)" data-price="813">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Лук жареный хрустящий (100 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Лук жареный хрустящий (100 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1324,7 +1505,7 @@
       <!-- 3 -->
       <article class="card" data-category="spices" data-id="zira_160">
         <div class="card-thumb">
-          <img src="zira.png" alt="Зира цельная" onerror="handleImageFallback(this)">
+          <img src="zira.png" alt="Зира цельная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Зира (Кумин) цельная (160 г)</h3>
@@ -1333,9 +1514,9 @@
             <div class="card-price">818 <span>₽</span></div>
             <button class="btn-buy" data-name="Зира цельная (160 г)" data-price="818">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Зира цельная (160 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Зира цельная (160 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1344,7 +1525,7 @@
       <!-- 4 -->
       <article class="card" data-category="mixes" data-id="chicken_180">
         <div class="card-thumb">
-          <img src="chicken.png" alt="Приправа для курицы" onerror="handleImageFallback(this)">
+          <img src="chicken.png" alt="Приправа для курицы" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Приправа для курицы (180 г)</h3>
@@ -1353,9 +1534,9 @@
             <div class="card-price">657 <span>₽</span></div>
             <button class="btn-buy" data-name="Приправа для курицы (180 г)" data-price="657">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Приправа для курицы (180 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Приправа для курицы (180 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1364,7 +1545,7 @@
       <!-- 5 -->
       <article class="card" data-category="spices" data-id="utsho_150">
         <div class="card-thumb">
-          <img src="utsho.png" alt="Уцхо-сунели" onerror="handleImageFallback(this)">
+          <img src="utsho.png" alt="Уцхо-сунели" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Уцхо-сунели молотый (150 г)</h3>
@@ -1373,9 +1554,9 @@
             <div class="card-price">1 500 <span>₽</span></div>
             <button class="btn-buy" data-name="Уцхо-сунели молотый (150 г)" data-price="1500">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Уцхо-сунели молотый (150 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Уцхо-сунели молотый (150 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1384,7 +1565,7 @@
       <!-- 6 -->
       <article class="card" data-category="herbs" data-id="citron_pack_300">
         <div class="card-thumb">
-          <img src="citron_pack.png" alt="Цитрон горный чабер" onerror="handleImageFallback(this)">
+          <img src="citron_pack.png" alt="Цитрон горный чабер" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Цитрон горный (Чабер) (300 г)</h3>
@@ -1393,9 +1574,9 @@
             <div class="card-price">3 300 <span>₽</span></div>
             <button class="btn-buy" data-name="Цитрон горный чабер (300 г)" data-price="3300">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Цитрон горный чабер (300 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Цитрон горный чабер (300 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1404,7 +1585,7 @@
       <!-- 7 -->
       <article class="card" data-category="herbs" data-id="citron_jar_50">
         <div class="card-thumb">
-          <img src="citron_jar.png" alt="Цитрон Розмарин" onerror="handleImageFallback(this)">
+          <img src="citron_jar.png" alt="Цитрон Розмарин" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Цитрон / Розмарин (50 г)</h3>
@@ -1413,9 +1594,9 @@
             <div class="card-price">1 450 <span>₽</span></div>
             <button class="btn-buy" data-name="Цитрон Розмарин (50 г)" data-price="1450">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Цитрон Розмарин (50 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Цитрон Розмарин (50 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1424,7 +1605,7 @@
       <!-- 8 -->
       <article class="card" data-category="herbs" data-id="basil_jar_50">
         <div class="card-thumb">
-          <img src="basil_jar.png" alt="Базилик банка" onerror="handleImageFallback(this)">
+          <img src="basil_jar.png" alt="Базилик банка" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Базилик фиолетовый (50 г)</h3>
@@ -1433,9 +1614,9 @@
             <div class="card-price">1 600 <span>₽</span></div>
             <button class="btn-buy" data-name="Базилик банка (50 г)" data-price="1600">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Базилик банка (50 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Базилик банка (50 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1444,7 +1625,7 @@
       <!-- 9 -->
       <article class="card" data-category="spices" data-id="turmeric_180">
         <div class="card-thumb">
-          <img src="turmeric.png" alt="Куркума молотая" onerror="handleImageFallback(this)">
+          <img src="turmeric.png" alt="Куркума молотая" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Куркума молотая (180 г)</h3>
@@ -1453,9 +1634,9 @@
             <div class="card-price">490 <span>₽</span></div>
             <button class="btn-buy" data-name="Куркума молотая (180 г)" data-price="490">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Куркума молотая (180 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Куркума молотая (180 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1464,7 +1645,7 @@
       <!-- 10 -->
       <article class="card" data-category="peppers" data-id="chili_ground_150">
         <div class="card-thumb">
-          <img src="chili_ground.png" alt="Чили красный острый" onerror="handleImageFallback(this)">
+          <img src="chili_ground.png" alt="Чили красный острый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чили красный острый (150 г)</h3>
@@ -1473,9 +1654,9 @@
             <div class="card-price">1 173 <span>₽</span></div>
             <button class="btn-buy" data-name="Чили красный молотый (150 г)" data-price="1173">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Чили красный молотый (150 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Чили красный молотый (150 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1484,7 +1665,7 @@
       <!-- 11 -->
       <article class="card" data-category="spices" data-id="coriander_120">
         <div class="card-thumb">
-          <img src="coriander.png" alt="Кориандр дробленый" onerror="handleImageFallback(this)">
+          <img src="coriander.png" alt="Кориандр дробленый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Кориандр дробленый (120 г)</h3>
@@ -1493,9 +1674,9 @@
             <div class="card-price">520 <span>₽</span></div>
             <button class="btn-buy" data-name="Кориандр дробленый (120 г)" data-price="520">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Кориандр дробленый (120 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Кориандр дробленый (120 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1504,7 +1685,7 @@
       <!-- 12 -->
       <article class="card" data-category="herbs" data-id="kinza_30">
         <div class="card-thumb">
-          <img src="kinza.png" alt="Кинза сушеная" onerror="handleImageFallback(this)">
+          <img src="kinza.png" alt="Кинза сушеная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Кинза сушёная (30 г)</h3>
@@ -1513,9 +1694,9 @@
             <div class="card-price">1 056 <span>₽</span></div>
             <button class="btn-buy" data-name="Кинза сушёная (30 г)" data-price="1056">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Кинза сушёная (30 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Кинза сушёная (30 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1524,7 +1705,7 @@
       <!-- 13 -->
       <article class="card" data-category="herbs" data-id="parsley_40">
         <div class="card-thumb">
-          <img src="parsley.png" alt="Петрушка сушеная" onerror="handleImageFallback(this)">
+          <img src="parsley.png" alt="Петрушка сушеная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Петрушка сушёная (40 г)</h3>
@@ -1533,9 +1714,9 @@
             <div class="card-price">205 <span>₽</span></div>
             <button class="btn-buy" data-name="Петрушка сушёная (40 г)" data-price="205">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Петрушка сушёная (40 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Петрушка сушёная (40 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1544,7 +1725,7 @@
       <!-- 14 -->
       <article class="card" data-category="mixes" data-id="svan_salt_170">
         <div class="card-thumb">
-          <img src="svan_salt.png" alt="Сванская соль" onerror="handleImageFallback(this)">
+          <img src="svan_salt.png" alt="Сванская соль" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Сванская соль (170 г)</h3>
@@ -1553,9 +1734,9 @@
             <div class="card-price">422 <span>₽</span></div>
             <button class="btn-buy" data-name="Сванская соль (170 г)" data-price="422">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Сванская соль (170 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Сванская соль (170 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1564,7 +1745,7 @@
       <!-- 15 -->
       <article class="card" data-category="mixes" data-id="adjika_160">
         <div class="card-thumb">
-          <img src="adjika.png" alt="Аджика грузинская" onerror="handleImageFallback(this)">
+          <img src="adjika.png" alt="Аджика грузинская" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Аджика грузинская (160 г)</h3>
@@ -1573,9 +1754,9 @@
             <div class="card-price">735 <span>₽</span></div>
             <button class="btn-buy" data-name="Аджика грузинская (160 г)" data-price="735">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Аджика грузинская (160 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Аджика грузинская (160 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1584,7 +1765,7 @@
       <!-- 16 -->
       <article class="card" data-category="peppers" data-id="chili_flakes_120">
         <div class="card-thumb">
-          <img src="chili_flakes.png" alt="Чили хлопья" onerror="handleImageFallback(this)">
+          <img src="chili_flakes.png" alt="Чили хлопья" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чили хлопья (120 г)</h3>
@@ -1593,9 +1774,9 @@
             <div class="card-price">1 260 <span>₽</span></div>
             <button class="btn-buy" data-name="Чили хлопья (120 г)" data-price="1260">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Чили хлопья (120 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Чили хлопья (120 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1604,7 +1785,7 @@
       <!-- 17 -->
       <article class="card" data-category="spices" data-id="garlic_180">
         <div class="card-thumb">
-          <img src="garlic.png" alt="Чеснок сушеный" onerror="handleImageFallback(this)">
+          <img src="garlic.png" alt="Чеснок сушеный" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чеснок сушёный (180 г)</h3>
@@ -1613,9 +1794,9 @@
             <div class="card-price">480 <span>₽</span></div>
             <button class="btn-buy" data-name="Чеснок сушёный (180 г)" data-price="480">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Чеснок сушёный (180 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Чеснок сушёный (180 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1624,7 +1805,7 @@
       <!-- 18 -->
       <article class="card" data-category="peppers" data-id="black_pepper_corn_180">
         <div class="card-thumb">
-          <img src="black_pepper_corn.png" alt="Перец черный горошек" onerror="handleImageFallback(this)">
+          <img src="black_pepper_corn.png" alt="Перец черный горошек" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец чёрный горошек (180 г)</h3>
@@ -1633,9 +1814,9 @@
             <div class="card-price">480 <span>₽</span></div>
             <button class="btn-buy" data-name="Перец чёрный горошек (180 г)" data-price="480">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Перец чёрный горошек (180 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Перец чёрный горошек (180 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1644,7 +1825,7 @@
       <!-- 19 -->
       <article class="card" data-category="mixes" data-id="hmeli_140">
         <div class="card-thumb">
-          <img src="hmeli.png" alt="Хмели-сунели" onerror="handleImageFallback(this)">
+          <img src="hmeli.png" alt="Хмели-сунели" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Хмели-сунели (140 г)</h3>
@@ -1653,9 +1834,9 @@
             <div class="card-price">716 <span>₽</span></div>
             <button class="btn-buy" data-name="Хмели-сунели (140 г)" data-price="716">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Хмели-сунели (140 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Хмели-сунели (140 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1664,7 +1845,7 @@
       <!-- 20 -->
       <article class="card" data-category="herbs" data-id="thyme_60">
         <div class="card-thumb">
-          <img src="thyme.png" alt="Чабрец горный" onerror="handleImageFallback(this)">
+          <img src="thyme.png" alt="Чабрец горный" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чабрец горный (60 г)</h3>
@@ -1673,9 +1854,9 @@
             <div class="card-price">1 373 <span>₽</span></div>
             <button class="btn-buy" data-name="Чабрец горный (60 г)" data-price="1373">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Чабрец горный (60 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Чабрец горный (60 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1684,7 +1865,7 @@
       <!-- 21 -->
       <article class="card" data-category="peppers" data-id="paprika_150">
         <div class="card-thumb">
-          <img src="paprika.png" alt="Перец сладкий молотый" onerror="handleImageFallback(this)">
+          <img src="paprika.png" alt="Перец сладкий молотый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец красный сладкий (150 г)</h3>
@@ -1693,9 +1874,9 @@
             <div class="card-price">1 100 <span>₽</span></div>
             <button class="btn-buy" data-name="Перец красный сладкий (150 г)" data-price="1100">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Перец красный сладкий (150 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Перец красный сладкий (150 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1704,7 +1885,7 @@
       <!-- 22 -->
       <article class="card" data-category="herbs" data-id="basil_pack_250">
         <div class="card-thumb">
-          <img src="basil_pack.png" alt="Базилик листовой" onerror="handleImageFallback(this)">
+          <img src="basil_pack.png" alt="Базилик листовой" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Базилик листовой (250 г)</h3>
@@ -1713,9 +1894,9 @@
             <div class="card-price">2 963 <span>₽</span></div>
             <button class="btn-buy" data-name="Базилик листовой (250 г)" data-price="2963">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Базилик листовой (250 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Базилик листовой (250 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1724,7 +1905,7 @@
       <!-- 23 -->
       <article class="card" data-category="herbs" data-id="mint_50">
         <div class="card-thumb">
-          <img src="mint.png" alt="Мята горная" onerror="handleImageFallback(this)">
+          <img src="mint.png" alt="Мята горная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Мята горная цельная (50 г)</h3>
@@ -1733,9 +1914,9 @@
             <div class="card-price">799 <span>₽</span></div>
             <button class="btn-buy" data-name="Мята горная (50 г)" data-price="799">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Мята горная (50 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Мята горная (50 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1744,7 +1925,7 @@
       <!-- 24 -->
       <article class="card" data-category="peppers" data-id="black_pepper_ground_200">
         <div class="card-thumb">
-          <img src="black_pepper_ground.png" alt="Перец черный молотый" onerror="handleImageFallback(this)">
+          <img src="black_pepper_ground.png" alt="Перец черный молотый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец чёрный молотый (200 г)</h3>
@@ -1753,9 +1934,9 @@
             <div class="card-price">400 <span>₽</span></div>
             <button class="btn-buy" data-name="Перец чёрный молотый (200 г)" data-price="400">В корзину</button>
             <div class="card-stepper">
-              <button class="card-stepper-btn" onclick="changeCount('Перец чёрный молотый (200 г)', -1)">-</button>
+              <button class="card-stepper-btn" data-delta="-1">-</button>
               <span class="card-stepper-count">0</span>
-              <button class="card-stepper-btn" onclick="changeCount('Перец чёрный молотый (200 г)', 1)">+</button>
+              <button class="card-stepper-btn" data-delta="1">+</button>
             </div>
           </div>
         </div>
@@ -1807,7 +1988,7 @@
       <form id="cartCheckoutForm">
         <div class="order-input-group">
           <label for="orderCustomerName">Ваше имя:</label>
-          <input type="text" id="orderCustomerName" placeholder="Арам" required>
+          <input type="text" id="orderCustomerName" placeholder="Арам" maxlength="60" autocomplete="name" required>
         </div>
 
         <div class="order-input-group">
@@ -1817,6 +1998,8 @@
             id="orderCustomerPhone" 
             placeholder="+7 (999) 123-45-67" 
             maxlength="20"
+            inputmode="tel"
+            autocomplete="tel"
             required
           >
         </div>
@@ -1833,7 +2016,13 @@
 
         <div class="order-input-group">
           <label for="orderCustomerAddress">Город и адрес доставки (или пункт СДЭК):</label>
-          <textarea id="orderCustomerAddress" placeholder="г. Москва, ул. Ленина, д. 5..." required></textarea>
+          <textarea id="orderCustomerAddress" placeholder="г. Москва, ул. Ленина, д. 5..." maxlength="250" autocomplete="street-address" required></textarea>
+        </div>
+
+        <!-- Ловушка для ботов: люди это поле не видят и не заполняют -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+          <label for="orderCompany">Компания</label>
+          <input type="text" id="orderCompany" name="company" tabindex="-1" autocomplete="off">
         </div>
 
         <div class="order-summary-row">
@@ -1844,7 +2033,7 @@
         <button type="submit" class="order-submit-btn" id="cartCheckoutBtn" disabled>
           Минимум 12 шт. для заказа
         </button>
-        <div id="cartStatusMsg" class="order-status-text"></div>
+        <div id="cartStatusMsg" class="order-status-text" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
@@ -1863,7 +2052,7 @@
       <div class="product-modal-body">
         <div class="product-modal-gallery">
           <div class="product-modal-img-wrap" id="productModalImgContainer">
-            <img id="productModalImg" src="" alt="" onerror="handleImageFallback(this)">
+            <img id="productModalImg" src="" alt="">
           </div>
         </div>
 
@@ -1954,14 +2143,16 @@
       <form id="supportForm" action="https://formspree.io/f/xbgjvarv" method="POST">
         <div class="chat-field">
           <label for="clientEmail">Ваш Email</label>
-          <input type="email" id="clientEmail" name="email" placeholder="example@mail.ru" required>
+          <input type="email" id="clientEmail" name="email" placeholder="example@mail.ru" maxlength="120" autocomplete="email" required>
         </div>
         <div class="chat-field">
           <label for="clientMsg">Сообщение</label>
-          <textarea id="clientMsg" name="message" placeholder="Задайте вопрос..." required></textarea>
+          <textarea id="clientMsg" name="message" placeholder="Задайте вопрос..." maxlength="2000" required></textarea>
         </div>
+        <!-- Ловушка для спам-ботов Formspree -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
         <button type="submit" class="chat-submit" id="supportSubmitBtn">Отправить</button>
-        <div class="chat-status" id="supportChatStatus"></div>
+        <div class="chat-status" id="supportChatStatus" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
@@ -1973,565 +2164,6 @@
     <button class="toast-btn" id="toastCartBtn">В корзину</button>
   </div>
 
-  <script>
-    // ========================================================
-    // КОНФИГУРАЦИЯ СЕЙЧАС И ЕДИНЫЙ ЦЕНТР ДАННЫХ
-    // ========================================================
-    
-      const CONFIG = {
-  workerUrl: "https://armeniangreens.gorghazaryan2011gor.workers.dev",
-  minOrderUnits: 12
-    };
-
-    const MIN_ORDER_UNITS = CONFIG.minOrderUnits;
-
-    // Состояние корзины
-    let CART = {};
-    try {
-      const savedCart = localStorage.getItem('arm_greens_cart');
-      if (savedCart) CART = JSON.parse(savedCart);
-    } catch (e) {
-      CART = {};
-    }
-
-    // Инициализация DOM элементов
-    const cartModal = document.getElementById('cartModal');
-    const openCartBtn = document.getElementById('openCartBtn');
-    const closeCartModal = document.getElementById('closeCartModal');
-    const cartBadge = document.getElementById('cartCountBadge');
-    const cartContainer = document.getElementById('cartItemsContainer');
-    const cartProgressCard = document.getElementById('cartProgressAlert');
-    const cartProgressTitle = document.getElementById('cartProgressTitle');
-    const cartProgressFraction = document.getElementById('cartProgressFraction');
-    const cartProgressBarFill = document.getElementById('cartProgressBarFill');
-    const checkoutBtn = document.getElementById('cartCheckoutBtn');
-    const totalQtyText = document.getElementById('cartSummaryTotalQty');
-    const totalPriceText = document.getElementById('cartSummaryTotalPrice');
-    const checkoutForm = document.getElementById('cartCheckoutForm');
-    const statusMsg = document.getElementById('cartStatusMsg');
-
-    const phoneInput = document.getElementById('orderCustomerPhone');
-    const nameInput = document.getElementById('orderCustomerName');
-    const messengerSelect = document.getElementById('orderMessenger');
-    const addressInput = document.getElementById('orderCustomerAddress');
-
-    const searchInput = document.getElementById('catalogSearchInput');
-    const searchClearBtn = document.getElementById('searchClearBtn');
-    const catalogCountText = document.getElementById('catalogCountText');
-    const noResultsBlock = document.getElementById('noResultsBlock');
-
-    const toast = document.getElementById('toastNotification');
-    const toastMsg = document.getElementById('toastMessage');
-    const toastCartBtn = document.getElementById('toastCartBtn');
-
-    const productModal = document.getElementById('productModal');
-    const closeProductModal = document.getElementById('closeProductModal');
-    const productModalBadge = document.getElementById('productModalBadge');
-    const productModalImg = document.getElementById('productModalImg');
-    const productModalTitle = document.getElementById('productModalTitle');
-    const productModalDesc = document.getElementById('productModalDesc');
-    const productModalPrice = document.getElementById('productModalPrice');
-    const productModalBuyBtn = document.getElementById('productModalBuyBtn');
-    const productModalStepper = document.getElementById('productModalStepper');
-    const productModalCount = document.getElementById('productModalCount');
-    const productModalMinus = document.getElementById('productModalMinus');
-    const productModalPlus = document.getElementById('productModalPlus');
-    let currentModalProduct = null;
-
-    const CATEGORY_NAMES = {
-      'all': 'Каталог',
-      'herbs': 'Травы и зелень',
-      'mixes': 'Приправы и смеси',
-      'peppers': 'Перцы',
-      'spices': 'Пряности и овощи'
-    };
-
-    // Восстановление сохраненных данных клиента (исправлено порядок объявления)
-    try {
-      if (localStorage.getItem('arm_user_name')) nameInput.value = localStorage.getItem('arm_user_name');
-      if (localStorage.getItem('arm_user_phone')) phoneInput.value = localStorage.getItem('arm_user_phone');
-      if (localStorage.getItem('arm_user_address')) addressInput.value = localStorage.getItem('arm_user_address');
-      if (localStorage.getItem('arm_user_messenger')) messengerSelect.value = localStorage.getItem('arm_user_messenger');
-    } catch(e) {}
-
-    // Уведомление о новом посетителе сайта в Telegram
-    (function notifyVisit() {
-  try {
-    const lastVisit = localStorage.getItem('arm_last_visit_notify');
-    const now = Date.now();
-    if (lastVisit && (now - parseInt(lastVisit, 10)) < 30 * 60 * 1000) return;
-    localStorage.setItem('arm_last_visit_notify', now.toString());
-
-    const referrer = document.referrer ? document.referrer : "Прямой заход / закладка";
-    const userAgent = navigator.userAgent.includes("Mobile") ? "📱 Мобильный" : "💻 Компьютер";
-    const screenRes = `${window.screen.width}x${window.screen.height}`;
-
-    const text = `<b>👁 НОВЫЙ ПОСЕТИТЕЛЬ НА САЙТЕ!</b>\n\n` +
-                 `🌐 <b>Сайт:</b> armeniangreens.com\n` +
-                 `💻 <b>Устройство:</b> ${userAgent} (${screenRes})\n` +
-                 `🔗 <b>Откуда:</b> <code>${referrer}</code>\n` +
-                 `⏱ <b>Время:</b> ${new Date().toLocaleString('ru-RU')}`;
-
-    fetch(CONFIG.workerUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: text,
-        parse_mode: 'HTML'
-      })
-    }).catch(() => {});
-  } catch(e) {}
-})();
-
-    // Fallback для картинок
-    window.handleImageFallback = function(img) {
-      const parent = img.parentElement;
-      if (!parent) return;
-      parent.innerHTML = `
-        <div class="thumb-fallback">
-          <div class="icon">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-            </svg>
-          </div>
-          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Мистер Вкус</span>
-        </div>
-      `;
-    };
-
-    // Toast уведомления
-    let toastTimeout;
-    function showToast(text) {
-      toastMsg.textContent = text;
-      toast.classList.add('active');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('active');
-      }, 3000);
-    }
-
-    toastCartBtn.addEventListener('click', () => {
-      toast.classList.remove('active');
-      updateCartUI();
-      cartModal.classList.add('active');
-    });
-
-    // Хелпер статуса
-    function showStatus(el, ok, text) {
-      el.style.display = 'block';
-      el.style.color = ok ? '#52b788' : '#ef4444';
-      el.textContent = text;
-      setTimeout(() => { el.style.display = 'none'; }, 4000);
-    }
-
-    // Ripple на кнопках навигации
-    document.querySelectorAll('.btn-nav').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const size = Math.max(rect.width, rect.height);
-        const ripple = document.createElement('span');
-        ripple.className = 'ripple';
-        ripple.style.width = ripple.style.height = size + 'px';
-        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
-        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
-        btn.appendChild(ripple);
-        ripple.addEventListener('animationend', () => ripple.remove());
-      });
-    });
-
-    // Анимации появление карточек
-    document.querySelectorAll('.feature-box, .card').forEach(el => el.classList.add('reveal'));
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('in', entry.isIntersecting);
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // Маска телефона
-    phoneInput.addEventListener('input', (e) => {
-      let val = e.target.value.replace(/\D/g, '');
-      if (!val) {
-        e.target.value = '';
-        return;
-      }
-      if (['7', '8', '9'].includes(val[0])) {
-        if (val[0] === '9') val = '7' + val;
-        let formatted = '+7 ';
-        if (val.length > 1) formatted += '(' + val.substring(1, 4);
-        if (val.length >= 5) formatted += ') ' + val.substring(4, 7);
-        if (val.length >= 8) formatted += '-' + val.substring(7, 9);
-        if (val.length >= 10) formatted += '-' + val.substring(9, 11);
-        e.target.value = formatted;
-      } else {
-        e.target.value = '+' + val.substring(0, 16);
-      }
-    });
-
-    // Поиск и фильтры
-    let currentFilter = 'all';
-    let currentSearch = '';
-
-    function applyCatalogFilters() {
-      const cards = document.querySelectorAll('.card');
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const title = card.querySelector('h3').textContent.toLowerCase();
-        const desc = card.querySelector('.card-desc').textContent.toLowerCase();
-        const category = card.getAttribute('data-category');
-
-        const matchesCat = (currentFilter === 'all' || category === currentFilter);
-        const matchesSearch = (!currentSearch || title.includes(currentSearch) || desc.includes(currentSearch));
-
-        if (matchesCat && matchesSearch) {
-          card.style.display = 'flex';
-          visibleCount++;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      catalogCountText.textContent = `Найдено: ${visibleCount} товаров`;
-      noResultsBlock.style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-
-    searchInput.addEventListener('input', (e) => {
-      currentSearch = e.target.value.trim().toLowerCase();
-      searchClearBtn.style.display = currentSearch ? 'block' : 'none';
-      applyCatalogFilters();
-    });
-
-    searchClearBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      currentSearch = '';
-      searchClearBtn.style.display = 'none';
-      applyCatalogFilters();
-      searchInput.focus();
-    });
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        applyCatalogFilters();
-      });
-    });
-
-    // Добавление в корзину
-    document.querySelectorAll('.btn-buy').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const name = btn.getAttribute('data-name');
-        const price = parseInt(btn.getAttribute('data-price'), 10);
-
-        if (!CART[name]) {
-          CART[name] = { price: price, count: 0 };
-        }
-        CART[name].count += 1;
-        saveCart();
-        updateCartUI();
-
-        cartBadge.classList.remove('bump');
-        void cartBadge.offsetWidth;
-        cartBadge.classList.add('bump');
-
-        showToast(`Добавлено: ${name}`);
-      });
-    });
-
-    function saveCart() {
-      try {
-        localStorage.setItem('arm_greens_cart', JSON.stringify(CART));
-      } catch(e) {}
-    }
-
-    // Вспомогательная функция для безопасного вызова в onclick
-    function escapeHtml(str) {
-      return str.replace(/'/g, "\\'");
-    }
-
-    function updateCartUI() {
-      let totalCount = 0;
-      let totalPrice = 0;
-      cartContainer.innerHTML = '';
-
-      const items = Object.keys(CART);
-
-      if (items.length === 0) {
-        cartContainer.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem; padding: 14px 0; text-align:center;">Корзина пока пуста. Выберите нужные специи в каталоге.</p>';
-      }
-
-      items.forEach(name => {
-        const item = CART[name];
-        if (item.count <= 0) return;
-
-        totalCount += item.count;
-        totalPrice += item.price * item.count;
-
-        const row = document.createElement('div');
-        row.className = 'cart-item-row';
-        const safeName = escapeHtml(name);
-        row.innerHTML = `
-          <div class="cart-item-info">
-            <div class="cart-item-title">${name}</div>
-            <div class="cart-item-price">${item.price} ₽ × ${item.count} = ${(item.price * item.count).toLocaleString('ru-RU')} ₽</div>
-          </div>
-          <div class="cart-item-controls">
-            <button type="button" class="cart-qty-btn" onclick="changeCount('${safeName}', -1)">−</button>
-            <span style="font-weight:700; width:22px; text-align:center; font-family:var(--font-mono);">${item.count}</span>
-            <button type="button" class="cart-qty-btn" onclick="changeCount('${safeName}', 1)">+</button>
-          </div>
-        `;
-        cartContainer.appendChild(row);
-      });
-
-      // Синхронизация степперов на карточках
-      document.querySelectorAll('.card').forEach(card => {
-        const btn = card.querySelector('.btn-buy');
-        const stepper = card.querySelector('.card-stepper');
-        const countSpan = card.querySelector('.card-stepper-count');
-        const name = btn.getAttribute('data-name');
-
-        if (CART[name] && CART[name].count > 0) {
-          btn.style.display = 'none';
-          stepper.classList.add('active');
-          countSpan.textContent = CART[name].count;
-        } else {
-          btn.style.display = 'block';
-          stepper.classList.remove('active');
-        }
-      });
-
-      syncProductModalCart();
-
-      cartBadge.textContent = totalCount;
-      totalQtyText.textContent = totalCount + ' шт.';
-      totalPriceText.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
-
-      const progressPercent = Math.min(100, Math.round((totalCount / MIN_ORDER_UNITS) * 100));
-      cartProgressBarFill.style.width = progressPercent + '%';
-      cartProgressFraction.textContent = `${totalCount} / ${MIN_ORDER_UNITS}`;
-
-      if (totalCount >= MIN_ORDER_UNITS) {
-        cartProgressCard.className = 'cart-progress-card completed';
-        cartProgressTitle.innerHTML = `Минимальный объем набран (${totalCount} шт.)!`;
-        checkoutBtn.disabled = false;
-        checkoutBtn.textContent = 'Подтвердить заказ';
-      } else {
-        cartProgressCard.className = 'cart-progress-card';
-        const diff = MIN_ORDER_UNITS - totalCount;
-        cartProgressTitle.innerHTML = `Добавьте ещё <strong>${diff}</strong> шт. до минимального заказа:`;
-        checkoutBtn.disabled = true;
-        checkoutBtn.textContent = `Минимум 12 шт. (выбрано ${totalCount})`;
-      }
-    }
-
-    // Модалка товара
-    function openProductModalFromCard(card) {
-      const title = card.querySelector('h3').textContent.trim();
-      const desc = card.querySelector('.card-desc').textContent.trim();
-      const catKey = card.getAttribute('data-category') || 'spices';
-      const buyBtn = card.querySelector('.btn-buy');
-      const price = parseInt(buyBtn.getAttribute('data-price'), 10);
-      const imgEl = card.querySelector('.card-thumb img');
-
-      currentModalProduct = {
-        name: title,
-        desc: desc,
-        category: CATEGORY_NAMES[catKey] || 'Горные специи',
-        price: price,
-        priceFormatted: price.toLocaleString('ru-RU'),
-        imgSrc: imgEl ? imgEl.getAttribute('src') : ''
-      };
-
-      productModalBadge.textContent = currentModalProduct.category;
-      productModalTitle.textContent = currentModalProduct.name;
-      productModalDesc.textContent = currentModalProduct.desc;
-      productModalPrice.innerHTML = `${currentModalProduct.priceFormatted} <span>₽</span>`;
-
-      if (currentModalProduct.imgSrc) {
-        productModalImg.src = currentModalProduct.imgSrc;
-        productModalImg.alt = currentModalProduct.name;
-        productModalImg.style.display = 'block';
-      } else {
-        productModalImg.style.display = 'none';
-      }
-
-      syncProductModalCart();
-      productModal.classList.add('active');
-    }
-
-    function syncProductModalCart() {
-      if (!currentModalProduct) return;
-      const name = currentModalProduct.name;
-      const count = (CART[name] && CART[name].count > 0) ? CART[name].count : 0;
-
-      if (count > 0) {
-        productModalBuyBtn.style.display = 'none';
-        productModalStepper.classList.add('active');
-        productModalCount.textContent = count;
-      } else {
-        productModalBuyBtn.style.display = 'block';
-        productModalStepper.classList.remove('active');
-      }
-    }
-
-    productModalBuyBtn.addEventListener('click', () => {
-      if (!currentModalProduct) return;
-      const name = currentModalProduct.name;
-      const price = currentModalProduct.price;
-
-      if (!CART[name]) {
-        CART[name] = { price: price, count: 0 };
-      }
-      CART[name].count += 1;
-      saveCart();
-      updateCartUI();
-
-      cartBadge.classList.remove('bump');
-      void cartBadge.offsetWidth;
-      cartBadge.classList.add('bump');
-
-      showToast(`Добавлено: ${name}`);
-    });
-
-    productModalMinus.addEventListener('click', () => {
-      if (currentModalProduct) changeCount(currentModalProduct.name, -1);
-    });
-
-    productModalPlus.addEventListener('click', () => {
-      if (currentModalProduct) changeCount(currentModalProduct.name, 1);
-    });
-
-    closeProductModal.addEventListener('click', () => productModal.classList.remove('active'));
-    productModal.addEventListener('click', (e) => {
-      if (e.target === productModal) productModal.classList.remove('active');
-    });
-
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('click', (e) => {
-        if (e.target.closest('.card-footer') || e.target.closest('.btn-buy') || e.target.closest('.card-stepper')) {
-          return;
-        }
-        openProductModalFromCard(card);
-      });
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        productModal.classList.remove('active');
-        cartModal.classList.remove('active');
-        chatWindow.classList.remove('open');
-      }
-    });
-
-    window.changeCount = function(name, delta) {
-      if (CART[name]) {
-        CART[name].count += delta;
-        if (CART[name].count <= 0) {
-          delete CART[name];
-        }
-        saveCart();
-        updateCartUI();
-      }
-    };
-
-    openCartBtn.addEventListener('click', () => {
-      updateCartUI();
-      cartModal.classList.add('active');
-    });
-
-    closeCartModal.addEventListener('click', () => cartModal.classList.remove('active'));
-    cartModal.addEventListener('click', (e) => {
-      if (e.target === cartModal) cartModal.classList.remove('active');
-    });
-
-    // Отправка заказа в Telegram
-    checkoutForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      checkoutBtn.disabled = true;
-      checkoutBtn.textContent = 'Отправка заказа...';
-
-      const name = nameInput.value.trim();
-      const phone = phoneInput.value.trim();
-      const messenger = messengerSelect.value;
-      const address = addressInput.value.trim();
-
-      const message = `<b>📦 НОВЫЙ ЗАКАЗ (ОПТ / МИКС)</b>\n\n` +
-                      `<b>Состав корзины:</b>\n${itemsList}\n` +
-                      `<b>Всего банок:</b> ${totalUnits} шт.\n` +
-                      `<b>Итого к оплате:</b> ${totalPrice.toLocaleString('ru-RU')} ₽\n\n` +
-                      `<b>Покупатель:</b> ${name}\n` +
-                      `<b>Телефон:</b> <code>${phone}</code>\n` +
-                      `<b>Связь через:</b> <b>${messenger}</b>\n` +
-                      `<b>Доставка/СДЭК:</b> ${address}\n\n` +
-                      `<i>100% предоплата перед отправкой</i>`;
-
-      try {
-        const res = await fetch(CONFIG.workerUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: message,
-            parse_mode: 'HTML'
-          })
-        });
-
-        if (!res.ok) throw new Error();
-
-        showStatus(statusMsg, true, 'Заказ успешно оформлен! Скоро свяжемся с вами.');
-        CART = {};
-        saveCart();
-        updateCartUI();
-        setTimeout(() => cartModal.classList.remove('active'), 3500);
-      } catch {
-        showStatus(statusMsg, false, 'Ошибка отправки в Telegram. Попробуйте еще раз или напишите нам в WhatsApp.');
-      } finally {
-        checkoutBtn.disabled = false;
-        checkoutBtn.textContent = 'Подтвердить заказ';
-      }
-    });
-
-    // Чат поддержки Formspree
-    const chatToggle = document.getElementById('chatToggle');
-    const chatWindow = document.getElementById('chatWindow');
-    const chatClose = document.getElementById('chatClose');
-    const supportForm = document.getElementById('supportForm');
-    const supportChatStatus = document.getElementById('supportChatStatus');
-    const supportSubmitBtn = document.getElementById('supportSubmitBtn');
-
-    chatToggle.addEventListener('click', () => chatWindow.classList.toggle('open'));
-    chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
-
-    supportForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      supportSubmitBtn.disabled = true;
-      supportSubmitBtn.textContent = 'Отправка...';
-
-      try {
-        const res = await fetch(supportForm.action, {
-          method: 'POST',
-          body: new FormData(supportForm),
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (!res.ok) throw new Error();
-
-        showStatus(supportChatStatus, true, 'Спасибо! Сообщение отправлено. Мы ответим на ваш email.');
-        supportForm.reset();
-        setTimeout(() => chatWindow.classList.remove('open'), 3500);
-      } catch {
-        showStatus(supportChatStatus, false, 'Ошибка отправки сообщения.');
-      } finally {
-        supportSubmitBtn.disabled = false;
-        supportSubmitBtn.textContent = 'Отправить';
-      }
-    });
-
-    // Запуск приложения
-    updateCartUI();
-  </script>
+    <script src="app.js" defer></script>
 </body>
 </html>

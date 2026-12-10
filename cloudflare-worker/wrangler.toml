@@ -1,0 +1,19 @@
+name = "armeniangreens"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Если в аккаунте уже есть Worker с другим именем — замените name на своё,
+# либо вставляйте worker.js в существующий Worker через панель Cloudflare.
+
+[vars]
+ALLOWED_ORIGINS = "https://armeniangreens.com,https://www.armeniangreens.com"
+
+# Секреты НЕ пишем в этот файл. Задаются командами:
+#   wrangler secret put TELEGRAM_BOT_TOKEN
+#   wrangler secret put TELEGRAM_CHAT_ID
+#
+# Необязательно: KV для надёжного ограничения количества запросов.
+# Создайте namespace и раскомментируйте:
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
