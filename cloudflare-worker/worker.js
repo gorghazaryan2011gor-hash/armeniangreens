@@ -258,7 +258,9 @@ function buildVisitMessage(visit) {
 async function sendTelegram(env, text) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
     console.error('TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы в секретах Worker.');
-    throw new Error('Server is not configured');
+    const error = new Error('Server is not configured');
+    error.code = 'not_configured';
+    throw error;
   }
 
   const response = await fetch(
@@ -278,7 +280,9 @@ async function sendTelegram(env, text) {
   if (!response.ok) {
     // Не выводим URL/токен в лог. Только код ответа Telegram.
     console.error('Telegram API error:', response.status);
-    throw new Error('Telegram API error');
+    const error = new Error('Telegram API error');
+    error.code = `telegram_${response.status}`;
+    throw error;
   }
 }
 
@@ -351,6 +355,18 @@ export default {
     }
 
     if (request.method === 'GET') {
+      // Диагностика: показывает только "настроено / не настроено",
+      // сами значения секретов никогда не возвращаются.
+      const pathname = new URL(request.url).pathname;
+      if (pathname === '/api/health' || pathname === '/health') {
+        return json({
+          ok: true,
+          service: 'armeniangreens-api',
+          token: Boolean(env.TELEGRAM_BOT_TOKEN),
+          chat: Boolean(env.TELEGRAM_CHAT_ID),
+        }, 200, cors);
+      }
+
       return json({ ok: true, service: 'armeniangreens-api' }, 200, cors);
     }
 
@@ -409,7 +425,12 @@ export default {
         return json({ ok: false, error: error.message }, 400, cors);
       }
       console.error('Request failed:', error instanceof Error ? error.message : 'unknown error');
-      return json({ ok: false, error: 'Не удалось отправить заказ. Попробуйте ещё раз или напишите нам в WhatsApp.' }, 500, cors);
+      return json({
+        ok: false,
+        error: 'Не удалось отправить заказ. Попробуйте ещё раз или напишите нам в WhatsApp.',
+        // Код для диагностики (не раскрывает секреты): not_configured, telegram_401 и т.п.
+        code: error && error.code ? error.code : 'internal',
+      }, 500, cors);
     }
   },
 };
