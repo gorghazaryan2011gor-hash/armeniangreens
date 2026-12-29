@@ -1,0 +1,176 @@
+/*!
+ * React Bits — https://reactbits.dev
+ * Styles adapted from DavidHDev/react-bits (MIT + Commons Clause v1.0).
+ * Copyright (c) 2026 David Haz
+ * Components: Aurora, ShinyText, GradientText, SpotlightCard, ClickSpark.
+ */
+
+/* ============================================================
+   Aurora (Backgrounds/Aurora)
+   ============================================================ */
+.aurora-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aurora-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero .hero-aurora {
+  position: absolute;
+  z-index: -2;
+  top: -86px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1400px, 100vw);
+  height: calc(100% + 150px);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+
+/* ============================================================
+   ShinyText (TextAnimations/ShinyText)
+   ============================================================ */
+.shiny-text {
+  position: relative;
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-text__glow {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(0.14em);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Перебиваем статичный shimmer у заголовка: блик рисует ShinyText */
+.hero h1 span.shiny-text {
+  background-size: 100% 100%;
+  animation: none;
+}
+
+/* ============================================================
+   GradientText (TextAnimations/GradientText)
+   ============================================================ */
+.gradient-text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  isolation: isolate;
+}
+
+.gradient-text__inner {
+  position: relative;
+  display: inline-block;
+}
+
+.gradient-text__content {
+  display: inline-block;
+  background-image: var(--gt-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gradient-text__glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--gt-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: blur(0.3em) saturate(1.4);
+  opacity: var(--gt-glow, 0);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ============================================================
+   SpotlightCard (Components/SpotlightCard)
+   Применяется к существующим .card, не меняя их раскладку.
+   ============================================================ */
+.card.rb-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.rb-spotlight .spotlight-card__light,
+.rb-spotlight .spotlight-card__grain,
+.rb-spotlight .spotlight-card__border,
+.rb-spotlight .spotlight-card__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rb-spotlight .spotlight-card__light,
+.rb-spotlight .spotlight-card__grain {
+  z-index: 1;
+  opacity: 0;
+}
+
+.rb-spotlight .spotlight-card__grain {
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+
+.rb-spotlight .spotlight-card__border,
+.rb-spotlight .spotlight-card__edge {
+  z-index: 2;
+  padding: 1.5px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.rb-spotlight .spotlight-card__border {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rb-spotlight .spotlight-card__edge {
+  opacity: 0;
+}
+
+/* ============================================================
+   ClickSpark (Animations/ClickSpark)
+   ============================================================ */
+.rb-click-spark-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: visible;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.rb-click-spark-layer canvas {
+  pointer-events: none;
+}

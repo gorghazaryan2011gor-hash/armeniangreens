@@ -132,8 +132,12 @@
       letter-spacing: -0.5px;
     }
 
-    .brand-title span {
+    .brand-title > span {
       color: var(--primary);
+    }
+
+    .brand-logo .gradient-text {
+      line-height: 1.2;
     }
 
     .nav-actions {
@@ -1288,6 +1292,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="reactbits.css">
 </head>
 <body>
 
@@ -1301,7 +1306,12 @@
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
             </svg>
           </div>
-          <div class="brand-title">Armenian<span>Greens</span></div>
+          <div class="brand-title gradient-text" data-gradient-text data-colors="#f3f4f6,#b7efc5,#74c69d,#52b788,#f3f4f6" data-speed="6" data-angle="90" data-scale="2" data-glow="0.35">
+            <span class="gradient-text__inner">
+              <span class="gradient-text__content">ArmenianGreens</span>
+              <span class="gradient-text__glow" aria-hidden="true">ArmenianGreens</span>
+            </span>
+          </div>
         </a>
         <div class="nav-actions">
           <a href="#catalog" class="btn-nav">В каталог</a>
@@ -1313,7 +1323,10 @@
   <main class="container">
 
     <section class="hero">
-      <h1>Коллекция пряностей и трав<br><span>«Мистер Вкус»</span></h1>
+      <div class="aurora-container hero-aurora" data-aurora="hero" aria-hidden="true">
+        <canvas class="aurora-canvas"></canvas>
+      </div>
+      <h1>Коллекция пряностей и трав<br><span class="shiny-text" data-shiny-text data-color="#74c69d" data-shine-color="#f2fff8" data-speed="2.6" data-delay="1.4" data-angle="100" data-shine-width="55" data-softness="0.65" data-bands="2" data-glow="0.55">«Мистер Вкус»</span></h1>
       <p>Высокогорные сборы, чистые специи и авторские приправы. Прямые поставки со склада.</p>
     </section>
 
@@ -1434,7 +1447,7 @@
       <!-- 1 -->
       <article class="card" data-category="mixes" data-id="shashlik_140">
         <div class="card-thumb">
-          <img src="shashlik.png" alt="Приправа для шашлыка" loading="lazy" decoding="async">
+          <img src="shashlik.webp" alt="Приправа для шашлыка" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Приправа для шашлыка (140 г)</h3>
@@ -1454,7 +1467,7 @@
       <!-- 2 -->
       <article class="card" data-category="spices" data-id="luk_100">
         <div class="card-thumb">
-          <img src="luk.png" alt="Лук жареный хрустящий" loading="lazy" decoding="async">
+          <img src="luk.webp" alt="Лук жареный хрустящий" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Лук жареный хрустящий (100 г)</h3>
@@ -1474,7 +1487,7 @@
       <!-- 3 -->
       <article class="card" data-category="spices" data-id="zira_160">
         <div class="card-thumb">
-          <img src="zira.png" alt="Зира цельная" loading="lazy" decoding="async">
+          <img src="zira.webp" alt="Зира цельная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Зира (Кумин) цельная (160 г)</h3>
@@ -1494,7 +1507,7 @@
       <!-- 4 -->
       <article class="card" data-category="mixes" data-id="chicken_180">
         <div class="card-thumb">
-          <img src="chicken.png" alt="Приправа для курицы" loading="lazy" decoding="async">
+          <img src="chicken.webp" alt="Приправа для курицы" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Приправа для курицы (180 г)</h3>
@@ -1514,7 +1527,7 @@
       <!-- 5 -->
       <article class="card" data-category="spices" data-id="utsho_150">
         <div class="card-thumb">
-          <img src="utsho.png" alt="Уцхо-сунели" loading="lazy" decoding="async">
+          <img src="utsho.webp" alt="Уцхо-сунели" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Уцхо-сунели молотый (150 г)</h3>
@@ -1534,7 +1547,7 @@
       <!-- 6 -->
       <article class="card" data-category="herbs" data-id="citron_pack_300">
         <div class="card-thumb">
-          <img src="citron_pack.png" alt="Цитрон горный чабер" loading="lazy" decoding="async">
+          <img src="citron_pack.webp" alt="Цитрон горный чабер" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Цитрон горный (Чабер) (300 г)</h3>
@@ -1554,7 +1567,7 @@
       <!-- 7 -->
       <article class="card" data-category="herbs" data-id="citron_jar_50">
         <div class="card-thumb">
-          <img src="citron_jar.png" alt="Цитрон Розмарин" loading="lazy" decoding="async">
+          <img src="citron_jar.webp" alt="Цитрон Розмарин" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Цитрон / Розмарин (50 г)</h3>
@@ -1574,7 +1587,7 @@
       <!-- 8 -->
       <article class="card" data-category="herbs" data-id="basil_jar_50">
         <div class="card-thumb">
-          <img src="basil_jar.png" alt="Базилик банка" loading="lazy" decoding="async">
+          <img src="basil_jar.webp" alt="Базилик банка" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Базилик фиолетовый (50 г)</h3>
@@ -1594,7 +1607,7 @@
       <!-- 9 -->
       <article class="card" data-category="spices" data-id="turmeric_180">
         <div class="card-thumb">
-          <img src="turmeric.png" alt="Куркума молотая" loading="lazy" decoding="async">
+          <img src="turmeric.webp" alt="Куркума молотая" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Куркума молотая (180 г)</h3>
@@ -1614,7 +1627,7 @@
       <!-- 10 -->
       <article class="card" data-category="peppers" data-id="chili_ground_150">
         <div class="card-thumb">
-          <img src="chili_ground.png" alt="Чили красный острый" loading="lazy" decoding="async">
+          <img src="chili_ground.webp" alt="Чили красный острый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чили красный острый (150 г)</h3>
@@ -1634,7 +1647,7 @@
       <!-- 11 -->
       <article class="card" data-category="spices" data-id="coriander_120">
         <div class="card-thumb">
-          <img src="coriander.png" alt="Кориандр дробленый" loading="lazy" decoding="async">
+          <img src="coriander.webp" alt="Кориандр дробленый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Кориандр дробленый (120 г)</h3>
@@ -1654,7 +1667,7 @@
       <!-- 12 -->
       <article class="card" data-category="herbs" data-id="kinza_30">
         <div class="card-thumb">
-          <img src="kinza.png" alt="Кинза сушеная" loading="lazy" decoding="async">
+          <img src="kinza.webp" alt="Кинза сушеная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Кинза сушёная (30 г)</h3>
@@ -1674,7 +1687,7 @@
       <!-- 13 -->
       <article class="card" data-category="herbs" data-id="parsley_40">
         <div class="card-thumb">
-          <img src="parsley.png" alt="Петрушка сушеная" loading="lazy" decoding="async">
+          <img src="parsley.webp" alt="Петрушка сушеная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Петрушка сушёная (40 г)</h3>
@@ -1694,7 +1707,7 @@
       <!-- 14 -->
       <article class="card" data-category="mixes" data-id="svan_salt_170">
         <div class="card-thumb">
-          <img src="svan_salt.png" alt="Сванская соль" loading="lazy" decoding="async">
+          <img src="svan_salt.webp" alt="Сванская соль" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Сванская соль (170 г)</h3>
@@ -1714,7 +1727,7 @@
       <!-- 15 -->
       <article class="card" data-category="mixes" data-id="adjika_160">
         <div class="card-thumb">
-          <img src="adjika.png" alt="Аджика грузинская" loading="lazy" decoding="async">
+          <img src="adjika.webp" alt="Аджика грузинская" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Аджика грузинская (160 г)</h3>
@@ -1734,7 +1747,7 @@
       <!-- 16 -->
       <article class="card" data-category="peppers" data-id="chili_flakes_120">
         <div class="card-thumb">
-          <img src="chili_flakes.png" alt="Чили хлопья" loading="lazy" decoding="async">
+          <img src="chili_flakes.webp" alt="Чили хлопья" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чили хлопья (120 г)</h3>
@@ -1754,7 +1767,7 @@
       <!-- 17 -->
       <article class="card" data-category="spices" data-id="garlic_180">
         <div class="card-thumb">
-          <img src="garlic.png" alt="Чеснок сушеный" loading="lazy" decoding="async">
+          <img src="garlic.webp" alt="Чеснок сушеный" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чеснок сушёный (180 г)</h3>
@@ -1774,7 +1787,7 @@
       <!-- 18 -->
       <article class="card" data-category="peppers" data-id="black_pepper_corn_180">
         <div class="card-thumb">
-          <img src="black_pepper_corn.png" alt="Перец черный горошек" loading="lazy" decoding="async">
+          <img src="black_pepper_corn.webp" alt="Перец черный горошек" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец чёрный горошек (180 г)</h3>
@@ -1794,7 +1807,7 @@
       <!-- 19 -->
       <article class="card" data-category="mixes" data-id="hmeli_140">
         <div class="card-thumb">
-          <img src="hmeli.png" alt="Хмели-сунели" loading="lazy" decoding="async">
+          <img src="hmeli.webp" alt="Хмели-сунели" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Хмели-сунели (140 г)</h3>
@@ -1814,7 +1827,7 @@
       <!-- 20 -->
       <article class="card" data-category="herbs" data-id="thyme_60">
         <div class="card-thumb">
-          <img src="thyme.png" alt="Чабрец горный" loading="lazy" decoding="async">
+          <img src="thyme.webp" alt="Чабрец горный" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Чабрец горный (60 г)</h3>
@@ -1834,7 +1847,7 @@
       <!-- 21 -->
       <article class="card" data-category="peppers" data-id="paprika_150">
         <div class="card-thumb">
-          <img src="paprika.png" alt="Перец сладкий молотый" loading="lazy" decoding="async">
+          <img src="paprika.webp" alt="Перец сладкий молотый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец красный сладкий (150 г)</h3>
@@ -1854,7 +1867,7 @@
       <!-- 22 -->
       <article class="card" data-category="herbs" data-id="basil_pack_250">
         <div class="card-thumb">
-          <img src="basil_pack.png" alt="Базилик листовой" loading="lazy" decoding="async">
+          <img src="basil_pack.webp" alt="Базилик листовой" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Базилик листовой (250 г)</h3>
@@ -1874,7 +1887,7 @@
       <!-- 23 -->
       <article class="card" data-category="herbs" data-id="mint_50">
         <div class="card-thumb">
-          <img src="mint.png" alt="Мята горная" loading="lazy" decoding="async">
+          <img src="mint.webp" alt="Мята горная" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Мята горная цельная (50 г)</h3>
@@ -1894,7 +1907,7 @@
       <!-- 24 -->
       <article class="card" data-category="peppers" data-id="black_pepper_ground_200">
         <div class="card-thumb">
-          <img src="black_pepper_ground.png" alt="Перец черный молотый" loading="lazy" decoding="async">
+          <img src="black_pepper_ground.webp" alt="Перец черный молотый" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h3>Перец чёрный молотый (200 г)</h3>
@@ -2107,6 +2120,7 @@
     <button class="toast-btn" id="toastCartBtn">В корзину</button>
   </div>
 
-    <script src="app.js" defer></script>
+    <script src="reactbits.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
